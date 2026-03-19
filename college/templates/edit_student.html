@@ -1,0 +1,64 @@
+{% extends "teacher_sidebar.html" %}
+
+{% block content %}
+
+<style>
+.card {
+    border-radius: 15px;
+}
+</style>
+
+<h3 class="mb-4">Edit Student</h3>
+
+<div class="d-flex justify-content-center">
+
+<div class="card shadow p-4" style="width:450px;">
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-2">
+<label>Full Name</label>
+<input type="text" name="name" value="{{ student.fullname }}" class="form-control">
+</div>
+
+<div class="mb-2">
+<label>Address</label>
+<textarea name="address" class="form-control">{{ student.address }}</textarea>
+</div>
+
+<div class="mb-2">
+<label>Age</label>
+<input type="number" name="age" value="{{ student.age }}" class="form-control">
+</div>
+
+<div class="mb-2">
+<label>Joining Date</label>
+<input type="date" name="date" 
+value="{{ student.joining_date|date:'Y-m-d' }}" 
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Course</label>
+<select name="course" class="form-control">
+
+{% for c in courses %}
+<option value="{{ c.id }}" 
+{% if c.id == student.course.id %}selected{% endif %}>
+{{ c.course_name }}
+</option>
+{% endfor %}
+
+</select>
+</div>
+
+<button class="btn btn-primary w-100">Update Student</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

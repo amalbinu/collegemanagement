@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family: Arial;
+}
+
+/* Sidebar */
+.sidebar{
+width:230px;
+height:100vh;
+position:fixed;
+top:0;
+left:0;
+background:#1f2a40;
+color:white;
+padding-top:20px;
+}
+
+.sidebar h4{
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+padding:12px 20px;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#2d3e5e;
+}
+
+/* Topbar */
+.topbar{
+position:fixed;
+top:0;
+left:230px;
+right:0;
+height:60px;
+background:#1f2a40;
+display:flex;
+align-items:center;
+justify-content:flex-end;
+padding:0 20px;
+z-index:1000;
+}
+
+/* Content */
+.content{
+margin-left:230px;
+margin-top:60px;
+padding:30px 40px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+<h4>Admin</h4>
+
+<a href="/profile/">View Profile</a>
+<a href="/edit_profile/">Edit Profile</a>
+
+</div>
+
+<!-- Topbar -->
+<div class="topbar">
+<a href="/logout/" class="btn btn-danger btn-sm">Logout</a>
+</div>
+
+<!-- Content -->
+<div class="content">
+{% block content %}
+{% endblock %}
+</div>
+
+</body>
+</html>

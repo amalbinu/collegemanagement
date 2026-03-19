@@ -1,0 +1,35 @@
+{% include "teacher_sidebar.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center">
+
+<div class="card shadow p-4" style="width:400px; border-radius:15px;">
+
+<h4 class="text-center mb-3">Add Course</h4>
+{% for message in messages %}
+<div class="alert alert-success text-center">{{ message }}</div>
+{% endfor %}
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-3">
+<label class="form-label">Course Name</label>
+<input type="text" name="cname" class="form-control" placeholder="Enter course name" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Course Fee</label>
+<input type="number" name="fee" class="form-control" placeholder="Enter course fee" required>
+</div>
+
+<button type="submit" class="btn btn-primary w-100">Add Course</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

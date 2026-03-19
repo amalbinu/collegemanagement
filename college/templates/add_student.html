@@ -1,0 +1,59 @@
+{% include "teacher_sidebar.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center">
+
+<div class="card shadow p-4" style="width:450px; border-radius:15px;">
+
+<h4 class="text-center mb-3">Add Student</h4>
+
+<!-- Messages -->
+{% for message in messages %}
+<div class="alert alert-success text-center">{{ message }}</div>
+{% endfor %}
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-2">
+<label>Full Name</label>
+<input type="text" name="name" class="form-control" placeholder="Enter full name" required>
+</div>
+
+<div class="mb-2">
+<label>Address</label>
+<textarea name="address" class="form-control" placeholder="Enter address" required></textarea>
+</div>
+
+<div class="mb-2">
+<label>Age</label>
+<input type="number" name="age" class="form-control" placeholder="Enter age" required>
+</div>
+
+<div class="mb-2">
+<label>Joining Date</label>
+<input type="date" name="date" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Course</label>
+<select name="course" class="form-control" required>
+<option disabled selected>Select Course</option>
+
+{% for c in courses %}
+<option value="{{ c.id }}">{{ c.course_name }}</option>
+{% endfor %}
+
+</select>
+</div>
+
+<button type="submit" class="btn btn-primary w-100">Add Student</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "admin_sidebar.html" %}
+
+{% block content %}
+
+<style>
+.profile-card {
+    max-width: 500px;
+    margin: auto;
+    border-radius: 15px;
+    padding: 25px;
+    background: #fff;
+}
+
+.profile-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.profile-name {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.profile-email {
+    text-align: center;
+    color: #666;
+    margin-bottom: 15px;
+}
+</style>
+
+<h3 class="mb-4">Admin Profile</h3>
+
+<div class="profile-card shadow">
+
+    <!-- IMAGE -->
+    {% if profile.image %}
+        <img src="{{ profile.image.url }}" class="profile-img">
+    {% else %}
+        <img src="https://via.placeholder.com/100" class="profile-img">
+    {% endif %}
+
+    <!-- NAME -->
+    <div class="profile-name">
+        {% if user.first_name %}
+            {{ user.first_name }} {{ user.last_name }}
+        {% else %}
+            {{ user.username }}
+        {% endif %}
+    </div>
+
+    <!-- EMAIL -->
+    <div class="profile-email">
+        {{ user.email }}
+    </div>
+
+    <hr>
+
+    <!-- DETAILS -->
+
+    <p><strong>First Name:</strong> {{ user.first_name|default:"-" }}</p>
+
+    <p><strong>Last Name:</strong> {{ user.last_name|default:"-" }}</p>
+
+    <p><strong>Email:</strong> {{ user.email|default:"-" }}</p>
+
+    <p><strong>Address:</strong> {{ profile.address|default:"-" }}</p>
+
+    <p><strong>Age:</strong> {{ profile.age|default:"-" }}</p>
+
+    <p><strong>Contact:</strong> {{ profile.contact|default:"-" }}</p>
+
+</div>
+
+{% endblock %}

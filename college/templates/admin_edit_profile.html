@@ -1,0 +1,67 @@
+{% extends "admin_sidebar.html" %}
+
+{% block content %}
+
+<style>
+.card {
+    border-radius: 15px;
+}
+</style>
+
+<h3 class="mb-4">Edit Profile</h3>
+
+<div class="d-flex justify-content-center">
+
+<div class="card shadow p-4" style="width:450px;">
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<!-- USER FIELDS -->
+<div class="mb-2">
+<label>First Name</label>
+<input type="text" name="first_name" value="{{ user.first_name }}" class="form-control">
+</div>
+
+<div class="mb-2">
+<label>Last Name</label>
+<input type="text" name="last_name" value="{{ user.last_name }}" class="form-control">
+</div>
+
+<div class="mb-2">
+<label>Email</label>
+<input type="email" name="email" value="{{ user.email }}" class="form-control">
+</div>
+
+<hr>
+
+<!-- EXTRA FIELDS -->
+<div class="mb-2">
+<label>Address</label>
+<textarea name="address" class="form-control">{{ profile.address }}</textarea>
+</div>
+
+<div class="mb-2">
+<label>Age</label>
+<input type="number" name="age" value="{{ profile.age }}" class="form-control">
+</div>
+
+<div class="mb-2">
+<label>Contact</label>
+<input type="text" name="contact" value="{{ profile.contact }}" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Profile Image</label>
+<input type="file" name="image" class="form-control">
+</div>
+
+<button class="btn btn-primary w-100">Update Profile</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

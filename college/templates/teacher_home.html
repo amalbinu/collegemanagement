@@ -1,0 +1,33 @@
+{% extends "teacher_sidebar.html" %}
+
+{% block content %}
+
+<style>
+.dashboard-card {
+    border-radius: 15px;
+    padding: 20px;
+    background: white;
+}
+
+.welcome-text {
+    font-size: 18px;
+    color: #555;
+}
+</style>
+
+<h2 class="mb-3">Dashboard</h2>
+
+<div class="dashboard-card shadow">
+
+    <!-- FULL NAME -->
+    <h4>
+        Welcome {{ request.user.first_name }} {{ request.user.last_name }}
+    </h4>
+
+    <p class="welcome-text">
+        This is your teacher dashboard. You can manage courses, students, and view records here.
+    </p>
+
+</div>
+
+{% endblock %}
